@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Brand Palette from YAML system specifications */
+  --color-industrial-blue-900: #0F172A;
+  --color-industrial-blue-600: #2563EB;
+  --color-success-green: #10B981;
+  --color-slate-gray: #64748B;
+  --color-surface-white: #FFFFFF;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #f7f9fb;
+  color: #191c1e;
+  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+}
+
+/* Material symbols simulation using standard lucide-react icons for stability,
+   but we can also use styled SVG or elegant lucide-react icons directly in React */

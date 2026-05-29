@@ -1,0 +1,6 @@
+{
+  "name": "Hoàng Long Group",
+  "description": "Website giới thiệu năng lực sản xuất, hạ tầng bến cảng, và dự án của Công ty Cổ phần Đầu tư và Sản xuất Hoàng Long.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
