@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { PageId, Language } from './types';
 import Header from './components/Header';
 import HomeView from './components/HomeView';
-import ServicesView from './components/ServicesView';
 import ProjectsCareersContactView from './components/ProjectsCareersContactView';
+import PricingView from './components/PricingView';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -16,10 +16,10 @@ export default function App() {
     switch (currentPage) {
       case 'home':
         return <HomeView setCurrentPage={setCurrentPage} language={language} />;
-      case 'services':
-        return <ServicesView language={language} />;
-      case 'projects_careers':
+      case 'projects':
         return <ProjectsCareersContactView language={language} />;
+      case 'pricing':
+        return <PricingView language={language} />;
       default:
         return <HomeView setCurrentPage={setCurrentPage} language={language} />;
     }

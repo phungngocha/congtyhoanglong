@@ -1,6 +1,7 @@
 import React from 'react';
-import { Factory, Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin } from 'lucide-react';
 import { PageId, Language } from '../types';
+import Logo from './Logo';
 
 interface FooterProps {
   setCurrentPage: (page: PageId) => void;
@@ -24,19 +25,14 @@ export default function Footer({ setCurrentPage, language }: FooterProps) {
           <div className="lg:col-span-5 space-y-6">
             <div 
               onClick={() => handleNavClick('home')}
-              className="flex items-center gap-3 cursor-pointer group"
+              className="cursor-pointer group inline-block"
             >
-              <div className="p-2 bg-industrial-blue-600 rounded text-white group-hover:bg-white group-hover:text-industrial-blue-900 transition-colors">
-                <Factory className="h-6 w-6" />
-              </div>
-              <span className="font-sans font-extrabold text-2xl tracking-normal text-white">
-                HOANG LONG
-              </span>
+              <Logo size="md" light={true} />
             </div>
 
             <p className="font-sans text-sm text-gray-400 leading-relaxed max-w-sm">
               {language === 'vi' ? (
-                "Công ty Cổ phần Đầu tư và Sản xuất Hoàng Long là sự lựa chọn số 1 về hợp tác sản xuất công nghệ, hạ tầng khu công nghiệp hiện đại và kết nối logistics bền vững vùng Kinh tế Bắc Bộ."
+                "Công ty Cổ phần Đầu tư và Sản xuất Hoàng Long là sự lựa chọn số 1 về hợp tác sản xuất công nghiệp, cho thuê cơ sở hạ tầng khu công nghiệp hiện đại và kết nối logistics bền vững vùng Kinh tế Bắc Bộ."
               ) : (
                 "Hoang Long Investment & Production JSC is the premier choice for state-of-the-art technological collaborations, modern factories warehouse leasing, and logistics connections."
               )}
@@ -44,89 +40,89 @@ export default function Footer({ setCurrentPage, language }: FooterProps) {
 
             <div className="space-y-3 font-sans text-xs text-gray-400">
               <div className="flex items-center gap-3">
-                <MapPin className="h-4 w-4 text-industrial-blue-600 shrink-0" />
-                <span>Hà Nội, Việt Nam</span>
+                <MapPin className="h-4 w-4 text-brand-gold shrink-0" />
+                <span>Lô số CN04 - ô 19, cụm công nghiệp Phạm Ngũ Lão - Nghĩa Dân, xã Nghĩa Dân, huyên Kim Động, tỉnh Hưng Yên, Việt Nam</span>
               </div>
               <div className="flex items-center gap-3">
-                <Mail className="h-4 w-4 text-industrial-blue-600 shrink-0" />
+                <Mail className="h-4 w-4 text-brand-gold shrink-0" />
                 <span>contact@hoanglongjsc.com.vn</span>
               </div>
               <div className="flex items-center gap-3">
-                <Phone className="h-4 w-4 text-industrial-blue-600 shrink-0" />
-                <span>+84 (0) 221 3900 888</span>
+                <Phone className="h-4 w-4 text-brand-gold shrink-0" />
+                <span>+84 (0) 913 519 831</span>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Ecosystem Quick Navigator */}
+          {/* Column 2: Projects & Infrastructure */}
           <div className="col-span-2 space-y-4">
-            <h4 className="font-sans font-bold text-sm tracking-widest text-industrial-blue-600 uppercase">
-              {language === 'vi' ? "Hệ sinh thái" : "Ecosystem"}
+            <h4 className="font-sans font-bold text-sm tracking-widest text-brand-gold uppercase">
+              {language === 'vi' ? "Hạ tầng kho" : "Footprint"}
             </h4>
             <ul className="space-y-2.5 font-sans text-xs text-gray-400">
               <li>
                 <button 
-                  onClick={() => handleNavClick('services')}
+                  onClick={() => handleNavClick('projects')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Sản xuất Cơ khí Phụ trợ" : "Precision Assembly"}
+                  {language === 'vi' ? "Kho tiêu chuẩn Hưng Yên" : "Standard Warehouses"}
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavClick('services')}
+                  onClick={() => handleNavClick('projects')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Cho thuê Kho xưởng cao" : "Modern Warehouses Lease"}
+                  {language === 'vi' ? "Hệ thống giám sát 24/7" : "24/7 Security Patrols"}
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavClick('services')}
+                  onClick={() => handleNavClick('projects')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Trạm biến áp & Hạ tầng" : "Substations & Firefighting"}
+                  {language === 'vi' ? "Hệ thống PCCC tự động" : "PCCC Automation"}
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavClick('services')}
+                  onClick={() => handleNavClick('home')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Vận tải trung chuyển B2B" : "Fleet Supply Logistics"}
+                  {language === 'vi' ? "Vị trí địa kinh tế" : "Strategic Geo-Location"}
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Corporate */}
+          {/* Column 3: Transparent Quotations */}
           <div className="col-span-2 space-y-4">
-            <h4 className="font-sans font-bold text-sm tracking-widest text-industrial-blue-600 uppercase">
-              {language === 'vi' ? "Đồng hành" : "Strategic"}
+            <h4 className="font-sans font-bold text-sm tracking-widest text-brand-gold uppercase">
+              {language === 'vi' ? "Báo giá dứt điểm" : "Quotations"}
             </h4>
             <ul className="space-y-2.5 font-sans text-xs text-gray-400">
               <li>
                 <button 
-                  onClick={() => handleNavClick('home')}
+                  onClick={() => handleNavClick('pricing')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Tầm nhìn Phát triển" : "Vision & Pillars"}
+                  {language === 'vi' ? "Dự toán chi phí thuê" : "Lease Estimator"}
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavClick('home')}
+                  onClick={() => handleNavClick('pricing')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Đặc tả kỹ thuật nhà xưởng" : "Factory Dimensions"}
+                  {language === 'vi' ? "Báo giá tầng 1 (Nặng)" : "Floor 1 Pricing"}
                 </button>
               </li>
               <li>
                 <button 
-                  onClick={() => handleNavClick('projects_careers')}
+                  onClick={() => handleNavClick('pricing')}
                   className="hover:text-white transition-colors"
                 >
-                  {language === 'vi' ? "Gia nhập đội ngũ" : "Careers Opportunities"}
+                  {language === 'vi' ? "Báo giá tầng 2 (Nhẹ)" : "Floor 2 Pricing"}
                 </button>
               </li>
               <li>
@@ -136,7 +132,7 @@ export default function Footer({ setCurrentPage, language }: FooterProps) {
                     if (contactSection) {
                       contactSection.scrollIntoView({ behavior: 'smooth' });
                     } else {
-                      handleNavClick('projects_careers');
+                      handleNavClick('projects');
                       setTimeout(() => {
                         document.getElementById('contact-form-section')?.scrollIntoView({ behavior: 'smooth' });
                       }, 100);
@@ -144,7 +140,7 @@ export default function Footer({ setCurrentPage, language }: FooterProps) {
                   }}
                   className="hover:text-white transition-colors text-left"
                 >
-                  {language === 'vi' ? "Yêu cầu Tư vấn Doanh nghiệp" : "Corporate Inquiry Submission"}
+                  {language === 'vi' ? "Gửi Yêu Cầu Tư Vấn" : "Inquiry Form Submission"}
                 </button>
               </li>
             </ul>
@@ -152,7 +148,7 @@ export default function Footer({ setCurrentPage, language }: FooterProps) {
 
           {/* Column 4: Quality Standard */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="font-sans font-bold text-sm tracking-widest text-industrial-blue-600 uppercase">
+            <h4 className="font-sans font-bold text-sm tracking-widest text-brand-gold uppercase">
               {language === 'vi' ? "Tiêu chuẩn kỹ thuật" : "Standard compliance"}
             </h4>
             <div className="space-y-3 font-sans text-xs text-gray-400">

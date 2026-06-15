@@ -5,9 +5,21 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Brand Palette from YAML system specifications */
-  --color-industrial-blue-900: #0F172A;
-  --color-industrial-blue-600: #2563EB;
+  /* Brand Palette from Official Logo */
+  --color-brand-red: #EE3E2D;
+  --color-brand-red-hover: #D73020;
+  --color-brand-gold: #E5AC3C;
+  --color-brand-gold-hover: #CB9226;
+
+  /* Map existing classes for full systemic conversion without breaking layouts */
+  --color-industrial-blue-950: #0D0F14; /* Super deep black-slate base */
+  --color-industrial-blue-900: #12141A; /* Premium dark background */
+  --color-industrial-blue-800: #1E212A; /* Slate integration dark card */
+  --color-industrial-blue-700: #D73020; /* Brand red hover */
+  --color-industrial-blue-630: #DE3F2D; /* Red mid action */
+  --color-industrial-blue-600: #EE3E2D; /* Brand Red as high contrast action accent */
+  --color-industrial-gold-600: #E5AC3C; /* Brand Gold */
+  
   --color-success-green: #10B981;
   --color-slate-gray: #64748B;
   --color-surface-white: #FFFFFF;

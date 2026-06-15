@@ -1,4 +1,4 @@
-export type PageId = 'home' | 'services' | 'projects_careers';
+export type PageId = 'home' | 'projects' | 'pricing';
 
 export type Language = 'vi' | 'en';
 

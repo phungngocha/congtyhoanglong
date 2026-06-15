@@ -1,52 +1,28 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { 
   ShieldCheck, 
   Flame, 
   Layers, 
-  Briefcase, 
-  Cpu, 
-  Boxes, 
-  Vote, 
   Clock, 
   Mail, 
   Phone, 
   MapPin, 
   ArrowRight, 
   CheckCircle, 
-  DollarSign, 
-  HeartHandshake, 
-  Utensils, 
-  ChevronRight,
-  Upload,
-  Calendar,
-  Building,
   Send,
-  X
+  Building,
+  Activity,
+  ChevronRight,
+  Sparkles
 } from 'lucide-react';
-import { Language, CareerJob, CareerApplication, InquiryFormData } from '../types';
-import { CAREER_JOBS } from '../data';
+import { Language, InquiryFormData } from '../types';
 
 interface ProjectsCareersContactViewProps {
   language: Language;
 }
 
 export default function ProjectsCareersContactView({ language }: ProjectsCareersContactViewProps) {
-  // Application modal state
-  const [selectedJob, setSelectedJob] = React.useState<CareerJob | null>(null);
-  
-  // Application form data
-  const [appForm, setAppForm] = React.useState<CareerApplication>({
-    jobId: '',
-    jobTitle: '',
-    fullName: '',
-    phoneNumber: '',
-    email: '',
-    message: ''
-  });
-  const [appSuccess, setAppSuccess] = React.useState(false);
-  const [appLoading, setAppLoading] = React.useState(false);
-
   // Inquiry Form state
   const [inquiryData, setInquiryData] = React.useState<InquiryFormData>({
     fullName: '',
@@ -59,23 +35,6 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
   // Newsletter state
   const [newsEmail, setNewsEmail] = React.useState('');
   const [newsSuccess, setNewsSuccess] = React.useState(false);
-
-  // Resume file name mock state
-  const [fileName, setFileName] = React.useState<string | null>(null);
-
-  const handleApplyClick = (job: CareerJob) => {
-    setSelectedJob(job);
-    setAppForm({
-      jobId: job.id,
-      jobTitle: job.titleEn,
-      fullName: '',
-      phoneNumber: '',
-      email: '',
-      message: ''
-    });
-    setFileName(null);
-    setAppSuccess(false);
-  };
 
   const handleInquiryChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -109,230 +68,251 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
     }, 4500);
   };
 
-  const handleAppSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!appForm.fullName || !appForm.email || !appForm.phoneNumber) {
-      alert(language === 'vi' ? "Vui lòng hoàn thành mọi thông tin cần thiết" : "Please complete all required fields");
-      return;
+  // Three Core Project Pillars with explicit visual rows containing photos and specifications
+  const projectShowcases = [
+    {
+      id: "warehousing",
+      titleVi: "Hệ thống kho tiêu chuẩn tại Hưng Yên",
+      titleEn: "Standard Warehousing Systems in Hung Yen",
+      tagVi: "HẠ TẦNG KHO BÀI",
+      tagEn: "WAREHOUSE FOOTPRINT",
+      image: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1200&auto=format&fit=crop",
+      descVi: "Xây dựng nhà xưởng tiền chế khẩu độ lớn, xà gồ kiên cố, thảm bê tông cốt thép chịu tải rải mịn Epoxy kháng bụi bẩn, tạo môi trường trung chuyển hàng hóa quy mô công nghiệp tối ưu.",
+      descEn: "Engineered with spacious pre-built steel layout, optimized wide bays, and fiber-reinforced concrete sealed with dust-resistant Epoxy finishes for modern distribution mechanics.",
+      icon: <Layers className="h-6 w-6 text-brand-red" />
+    },
+    {
+      id: "security",
+      titleVi: "Giám sát & Bảo vệ toàn diện 24/7",
+      titleEn: "Comprehensive 24/7 Security Supervision",
+      tagVi: "AN NINH AN TOÀN",
+      tagEn: "MONITORING & CONTROL",
+      image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?q=80&w=1200&auto=format&fit=crop",
+      descVi: "Môi trường bảo vệ thắt chặt an ninh bằng đội ngũ vệ sĩ cơ động tuần tra liên tục (bảo mật/che mặt), song hành với trạm điều khiển camera giám sát hồng ngoại ban đêm thông minh.",
+      descEn: "Strict asset protection backed by around-the-clock patrol units (confidential/masked staff) supported by network command stations and smart night-vision CCTV streams. ",
+      icon: <ShieldCheck className="h-6 w-6 text-brand-gold" />
+    },
+    {
+      id: "pccc",
+      titleVi: "Hệ thống PCCC hiện đại, Sprinkler tự động",
+      titleEn: "Modern Firefighting with Automatic Sprinklers",
+      tagVi: "TIÊU CHUẨN KỸ THUẬT",
+      tagEn: "SAFETY COMPLIANCE",
+      image: "/img/pccc2.jpg",
+      descVi: "Vận hành hệ thống phòng cháy chữa cháy chuẩn mực quốc tế: Đầu chữa cháy Sprinkler tự động cảm ứng nhiệt độ, vách ngăn chống cháy lan chịu nhiệt và họng nước áp suất cao liên tục.",
+      descEn: "Operating robust global-standard fire fighting networks: quick-response ceiling sprinkler nozzles, high-integrity thermal insulation layers, and reliable water reserve pumps.",
+      icon: <Flame className="h-6 w-6 text-brand-red" />
     }
-    setAppLoading(true);
-    setTimeout(() => {
-      setAppLoading(false);
-      setAppSuccess(true);
-      setTimeout(() => {
-        setSelectedJob(null);
-        setAppSuccess(false);
-      }, 3000);
-    }, 1500);
-  };
+  ];
+
+  // Slideshow banner definitions with 4 distinct images and bilingual text overlay
+  const bannerSlides = [
+    {
+      image: "/img/PC 5.jpg",
+      titleVi: "Hoàng Long - Vững bước tương lai",
+      titleEn: "Hoang Long - Stepping Firmly Into The Future",
+      descVi: "Hình ảnh toàn cảnh hệ thống nhà xưởng khang trang, hiện đại với sắc cam vàng nổi bật",
+      descEn: "Panoramic view of our spacious, state-of-the-art factory complexes with modern orange and yellow accents."
+    },
+    {
+      image: "/img/PC 3.jpg",
+      titleVi: "Nhà xưởng A - Hoàng Long",
+      titleEn: "Factory A - Hoang Long",
+      descVi: "Nhà xưởng A - Hoàng Long! Với diện tích 5760m2 , Nhà xưởng A được thiết kế thông minh với cấu trúc 2 tầng tối ưu. Đây sẽ là nơi bố trí các dây chuyền sản xuất hiện đại, kết hợp văn phòng điều hành tiện nghi. Vị trí ngay sát trục đường nội bộ và cổng chính giúp việc luân chuyển hàng hóa, đón tiếp đối tác trở nên thuận tiện hơn bao giờ hết",
+      descEn: "Hoang Long Factory A, covering 5,760 sqm, boasts an efficient dual-floor layout perfect for advanced production lines and sleek administrative offices. Positioned immediately adjacent to the primary service road and main entrance for maximum logistical efficiency."
+    },
+    {
+      image: "/img/PC 6.jpg",
+      titleVi: "Nhà xưởng B - Hoàng Long",
+      titleEn: "Factory B - Hoang Long",
+      descVi: "Nhà xưởng B- Hoàng Long! Với diện tích 8640m2, Nhà xưởng B Không chỉ có diện mạo bắt mắt với sắc cam năng động, khối xưởng 3 tầng này chính là \"trái tim\" vận hành với công suất tối ưu. Thiết kế thông minh phân tách rõ rệt các khu vực: lối vào cho nhân viên, bãi hạ tải riêng cho xe container, cùng hệ thống mảng xanh bao quanh mang lại không gian làm việc cực kỳ chuyên nghiệp và tràn đầy năng lượng",
+      descEn: "Hoang Long Factory B, featuring 8,640 sqm, is a dynamic orange-accented 3-floor facility built as the heartbeat of modern logistics. Designed with clear separation between personnel paths, specialized heavy loading bays, and rich natural micro-climates."
+    },
+    {
+      image: "/img/PC 1.jpg",
+      titleVi: "Hệ thống hầm nước chữa cháy ngầm - Hoàng Long",
+      titleEn: "Underground Fire Water Reservoir - Hoang Long",
+      descVi: "Hệ thống hầm nước ngầm Hoàng Long! Với thể tích trữ nước cực lớn đạt 1200m3 (mét khối), hệ thống bể chứa ngầm chất lượng cao được thiết kế đúc kiên cố bằng bê tông mác cao chống thấm mác B300 dày tăng cường phụ gia. Đây là nguồn dự phòng dồi dào áp suất liên tục kết nối trạm bơm dập tắt rủi ro hỏa hoạn khẩn cấp.",
+      descEn: "Underground Fire Water Reservoir - Hoang Long features a massive 1,200 cubic meters capacity built from highly reinforced monolithic B300 waterproof concrete. Connected to automated high-tonnage firefighting booster pumps, it ensures uninterrupted safety pressure loops."
+    }
+  ];
+
+  const [currentSlide, setCurrentSlide] = React.useState(0);
+
+  // Automatic transition every 2 seconds (2000ms)
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % bannerSlides.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <div className="pt-20 overflow-x-hidden">
+    <div className="pt-20 bg-[#FDFCFA] overflow-x-hidden">
       
-      {/* Featured Projects Spotlight Section */}
-      <section className="relative w-full py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col lg:flex-row gap-12 items-center">
-          
-          <div className="w-full lg:w-1/2 z-10 space-y-6">
-            <span className="font-mono text-xs font-bold text-industrial-blue-600 mb-2 block tracking-widest uppercase">
-              {language === 'vi' ? "CÔNG TRÌNH TIÊU BIỂU 2024" : "KEY PROJECTS 2024"}
-            </span>
-            <h1 className="font-sans font-bold text-3xl sm:text-4xl text-industrial-blue-900 leading-tight">
-              {language === 'vi' ? "Tổ hợp Nhà xưởng sản xuất Hoàng Long" : "Hoang Long Industrial Factory Complex"}
-            </h1>
-            <p className="font-sans text-base text-gray-600 leading-relaxed max-w-xl">
-              {language === 'vi' ? (
-                "Khu phức hợp công nghiệp hàng đầu được thiết kế với độ chính xác cao về mặt kỹ thuật, thẩm mỹ hiện đại và các tiêu chuẩn toàn cầu đáp ứng việc sản xuất và vận chuyển quy mô cực đại."
-              ) : (
-                "A flagship industrial complex designed with precision engineering, modern aesthetics, and global standards for large-scale production and logistics."
-              )}
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 flex items-center justify-center bg-gray-50 border border-gray-200 text-industrial-blue-900 rounded shrink-0">
-                  <ShieldCheck className="h-5 w-5 text-industrial-blue-600" />
-                </div>
-                <div className="font-sans text-sm font-semibold text-gray-800">
-                  {language === 'vi' ? "Bảo vệ 24/7" : "24/7 Security"}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 flex items-center justify-center bg-gray-50 border border-gray-200 text-industrial-blue-900 rounded shrink-0">
-                  <Flame className="h-5 w-5 text-industrial-blue-600" />
-                </div>
-                <div className="font-sans text-sm font-semibold text-gray-800">
-                  {language === 'vi' ? "Chuẩn PCCC quốc tế" : "PCCC Standards"}
-                </div>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 flex items-center justify-center bg-gray-50 border border-gray-200 text-industrial-blue-900 rounded shrink-0">
-                  <Layers className="h-5 w-5 text-industrial-blue-600" />
-                </div>
-                <div className="font-sans text-sm font-semibold text-gray-800">
-                  {language === 'vi' ? "Kiến trúc Hiện đại" : "Modern Design"}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="w-full lg:w-1/2 relative">
-            <div className="aspect-video bg-gray-100 overflow-hidden rounded-lg shadow-lg">
-              <img 
-                alt="Modern Architecture of Hoang Long Factory Complex" 
-                className="w-full h-full object-cover shadow hover:scale-[1.02] transition-transform duration-700"
-                referrerPolicy="no-referrer"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKqsStUILqECVEdDa-7Baf3F9iv_m4aS_WoYWg1MOL3VgAJzTMnPPdy4-qZw2UfK2NsVHiElYYFInvHDaSiDjLUniQmxVCGiASdOI5td0f-WXOJYugFpQsQEp-MsAu8tCqGdk8KkOH8rEjjEJQe0blKLGyeT81rP2siXbpcuWqCB4DawMh29c4g_vcsTgXI9T5EHOPPGzFq0tigmGxLYz05rSTQIdejNnkpD8-QBHhNtwIQsTGvKglJVwVmJnIjkHN2QeZ_1FfSRg" 
-              />
-            </div>
-            {/* Decovative geometric accent tag */}
-            <div className="absolute -bottom-4 -right-4 w-24 h-24 border-r-4 border-b-4 border-industrial-blue-600 rounded-br-lg hidden sm:block -z-10" />
-          </div>
-
-        </div>
-      </section>
-
-      {/* Recruitment & Careers section */}
-      <section className="bg-industrial-blue-900 py-24 text-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="text-center mb-16">
-            <h2 className="font-sans font-bold text-3xl sm:text-4xl">
-              {language === 'vi' ? "Gia Nhập Đội Ngũ Hoàng Long" : "Gia Nhập Đội Ngũ Hoàng Long"}
-            </h2>
-            <div className="w-16 h-[2px] bg-industrial-blue-600 mx-auto my-4" />
-            <p className="font-sans text-sm sm:text-base text-gray-350 max-w-xl mx-auto">
-              {language === 'vi' ? (
-                "Chúng tôi liên tục tuyển dụng những nhân sự tận tụy nhằm kiến tạo vững chắc các dự án hạ tầng lớn của quốc gia."
-              ) : (
-                "We are looking for pioneering spirits to build the future of industrial production and infrastructure."
-              )}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            
-            {/* Benefits left column card */}
-            <div className="lg:col-span-4 bg-white/5 border border-white/10 p-8 rounded flex flex-col justify-between">
-              <div>
-                <span className="font-mono text-xs font-bold text-success-green tracking-widest mb-3 block uppercase">
-                  WHY JOIN US
-                </span>
-                <h3 className="font-sans font-bold text-xl mb-8">
-                  {language === 'vi' ? "Quyền lợi Nhân viên" : "Employee Benefits"}
-                </h3>
-
-                <ul className="space-y-6 text-gray-200">
-                  <li className="flex items-start gap-4">
-                    <span className="p-2 bg-white/5 rounded text-success-green shrink-0">
-                      <DollarSign className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-sm sm:text-base">
-                        {language === 'vi' ? "Lương Thưởng Cạnh Tranh" : "Competitive Salary"}
-                      </p>
-                      <p className="text-gray-400 text-xs sm:text-sm mt-1">
-                        {language === 'vi' ? "Thu nhập ổn định và xứng đáng với năng lực cống hiến." : "Market-leading compensation and rewards dynamic."}
-                      </p>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-4">
-                    <span className="p-2 bg-white/5 rounded text-success-green shrink-0">
-                      <HeartHandshake className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-sm sm:text-base">
-                        {language === 'vi' ? "Bảo hiểm Thân thể Toàn phần" : "Premium Insurance"}
-                      </p>
-                      <p className="text-gray-400 text-xs sm:text-sm mt-1">
-                        {language === 'vi' ? "Chăm sóc sức khỏe y tế chất lượng cao an tâm làm việc." : "Comprehensive health, injury, and safety protocols."}
-                      </p>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start gap-4">
-                    <span className="p-2 bg-white/5 rounded text-success-green shrink-0">
-                      <Utensils className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <p className="font-semibold text-sm sm:text-base">
-                        {language === 'vi' ? "Hỗ trợ Ăn ca Dinh dưỡng" : "Meal Allowance"}
-                      </p>
-                      <p className="text-gray-400 text-xs sm:text-sm mt-1">
-                        {language === 'vi' ? "Các phần ăn nóng sốt bảo đảm năng lượng tinh anh hằng ngày." : "Daily high-quality, hygiene inspected nutrition meals."}
-                      </p>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              <button 
-                onClick={() => alert(language === 'vi' ? "Chính sách nhân sự Hoàng Long hỗ trợ tối đa sự gắn kết bền vững của người lao động!" : "Our human resource code ensures lasting bonding with our talents!")}
-                className="mt-8 w-full bg-industrial-blue-600 hover:bg-industrial-blue-500 py-3 rounded text-center text-xs font-bold font-mono tracking-wider transition-colors"
+      {/* 4-Image Auto-play Slideshow Banner (2-Second Loop) */}
+     <section className="relative h-[350px] sm:h-[500px] md:h-[650px] w-full overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          {bannerSlides.map((slide, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <div
+                key={index}
+                className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+                  isActive ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'
+                }`}
               >
-                {language === 'vi' ? "XEM CHI TIẾT CHÍNH SÁCH" : "VIEW ALL POLICIES"}
-              </button>
-            </div>
-
-            {/* Career Listings right columns */}
-            <div className="lg:col-span-8 flex flex-col gap-6">
-              {CAREER_JOBS.map((job) => {
-                const isSpecial = job.id === 'job-03';
-                return (
-                  <div 
-                    key={job.id} 
-                    className="bg-white p-6 sm:p-8 rounded hover:shadow-lg transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div className="flex justify-between items-start gap-4 mb-4">
-                      <div className="p-3 bg-gray-50 rounded text-industrial-blue-900 border border-gray-100">
-                        {job.id === 'job-01' ? <Cpu className="h-6 w-6 text-industrial-blue-600" /> : 
-                         job.id === 'job-02' ? <Boxes className="h-6 w-6 text-industrial-blue-600" /> : 
-                         <Building className="h-6 w-6 text-industrial-blue-600" />}
-                      </div>
-                      <span className={`px-3 py-1 font-mono text-[10px] font-bold tracking-wider uppercase rounded ${job.tagStyle}`}>
-                        {language === 'vi' ? job.tagVi : job.tagEn}
+                <img
+                  src={slide.image}
+                  alt={language === 'vi' ? slide.titleVi : slide.titleEn}
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
+                {/* Gradient shade overlays to increase readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-industrial-blue-900 via-industrial-blue-900/40 to-transparent" />
+                <div className="absolute inset-0 bg-black/35" />
+                
+                {/* Slided text overlay strictly placed on top */}
+                <div className="absolute inset-0 flex items-center justify-start bg-gradient-to-r from-industrial-blue-950/70 via-transparent to-transparent">
+                  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+                    <div className="max-w-2xl text-left space-y-2 sm:space-y-4">
+                      {/* Sub-label banner badge */}
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-xs font-bold text-brand-gold bg-brand-red/10 border border-brand-red/20 px-2 sm:px-3 py-1 rounded">
+                        <span className="w-1.5 h-1.5 rounded-full bg-brand-red animate-pulse" />
+                        {language === 'vi' ? "TỔ HỢP THỰC TẾ" : "ACTIVE REAL SITES"}
                       </span>
-                    </div>
-
-                    <div className={isSpecial ? "sm:flex justify-between items-end gap-6" : ""}>
-                      <div className="space-y-2">
-                        <h4 className="font-sans font-bold text-lg sm:text-xl text-industrial-blue-900">
-                          {language === 'vi' ? job.titleVi : job.titleEn}
-                        </h4>
-                        <p className="text-gray-600 font-sans text-sm max-w-xl">
-                          {language === 'vi' ? job.descriptionVi : job.descriptionEn}
-                        </p>
-                      </div>
-
-                      <button 
-                        onClick={() => handleApplyClick(job)}
-                        className="mt-6 sm:mt-0 flex items-center gap-2 text-industrial-blue-600 hover:text-industrial-blue-900 text-sm font-bold scale-95 hover:scale-100 transition-all shrink-0"
-                      >
-                        <span>{language === 'vi' ? "Nộp Đơn Ngay" : "Apply Now"}</span>
-                        <ArrowRight className="h-4 w-4" />
-                      </button>
+                      {/* Bold display title */}
+                      <h2 className="font-sans font-black text-xl sm:text-3xl md:text-5xl text-white tracking-tight drop-shadow-md">
+                        {language === 'vi' ? slide.titleVi : slide.titleEn}
+                      </h2>
+                      {/* Brief tagline description */}
+                      <p className="font-sans text-xs sm:text-sm md:text-base text-gray-200 line-clamp-none max-w-xl font-light leading-relaxed">
+                        {language === 'vi' ? slide.descVi : slide.descEn}
+                      </p>
                     </div>
                   </div>
-                );
-              })}
-            </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
-          </div>
+        {/* Navigation Indicator Indicator dots & progress triggers */}
+        <div className="absolute bottom-5 left-0 right-0 z-10 flex justify-center items-center gap-2.5">
+          {bannerSlides.map((_, index) => {
+            const isActive = index === currentSlide;
+            return (
+              <button
+                key={index}
+                onClick={() => setCurrentSlide(index)}
+                className={`group relative h-2 rounded-full cursor-pointer transition-all duration-300 ${
+                  isActive ? 'w-8 bg-brand-red' : 'w-2 bg-white/45 hover:bg-white/85'
+                }`}
+                title={`Slide ${index + 1}`}
+              >
+                {/* Little inner bar filler if active */}
+                {isActive && (
+                  <span className="absolute inset-0 rounded-full h-full bg-brand-gold animate-[shimmer_2s_infinite] origin-left" />
+                )}
+              </button>
+            );
+          })}
         </div>
       </section>
 
-      {/* Stay Informed Newsletter box */}
-      <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="bg-gray-50 border border-gray-200/60 p-8 sm:p-12 md:p-16 rounded-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
+      {/* Page Title Hero Banner */}
+      <section className="bg-industrial-blue-900 text-white py-16 sm:py-20 px-4 text-center relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-brand-red/10 blur-[130px] rounded-full -mr-20 -mt-20" />
+        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-brand-gold/10 blur-[110px] rounded-full -ml-16 -mb-16" />
+        
+        <div className="max-w-4xl mx-auto space-y-4 relative z-10">
+         
+          <h1 className="font-sans font-black text-3xl sm:text-4xl md:text-5xl text-white tracking-tight">
+            {language === 'vi' ? "Dự Án Hạ Tầng" : "Explore Industrial Infrastructure"}
+          </h1>
+          <p className="font-sans text-gray-300 text-sm sm:text-base max-w-2xl mx-auto">
+            {language === 'vi' ? (
+              "Chiêm ngưỡng các tổ hợp nhà xưởng chất lượng cao, quy chuẩn đồng bộ, bảo vệ nghiêm ngặt tối ưu hóa hoàn toàn cho quá trình sản xuất quốc tế."
+            ) : (
+              "Review our high-integrity logistics, standard-built warehouse complexes fully optimized for multi-national supply chain setups."
+            )}
+          </p>
+        </div>
+      </section>
+
+      {/* 1. Khám phá dự án: Showcase Columns with image each */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="space-y-20">
+          {projectShowcases.map((project, idx) => {
+            const isEven = idx % 2 === 0;
+            return (
+              <div 
+                key={project.id}
+                className={`flex flex-col lg:flex-row items-center gap-12 ${
+                  isEven ? '' : 'lg:flex-row-reverse'
+                }`}
+              >
+                {/* Image panel with Gold frame effect */}
+                <div className="w-full lg:w-1/2 relative group">
+                  <div className="aspect-[16/10] bg-gray-100 overflow-hidden rounded-xl shadow-lg border border-gray-200">
+                    <img 
+                      alt={language === 'vi' ? project.titleVi : project.titleEn} 
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      referrerPolicy="no-referrer"
+                      src={project.image} 
+                    />
+                  </div>
+                  {/* brand border decoration accent */}
+                  <div className={`absolute -bottom-3 -right-3 w-20 h-20 border-r-4 border-b-4 border-brand-gold rounded-br-lg hidden sm:block -z-10 group-hover:translate-x-1 group-hover:translate-y-1 transition-transform`} />
+                </div>
+
+                {/* Info Text panel */}
+                <div className="w-full lg:w-1/2 space-y-5">
+                  <div className="flex items-center gap-2">
+                    <span className="p-2 bg-brand-red/5 text-brand-red rounded-lg">
+                      {project.icon}
+                    </span>
+                    <span className="font-mono text-xs font-black tracking-widest text-brand-red uppercase">
+                      {language === 'vi' ? project.tagVi : project.tagEn}
+                    </span>
+                  </div>
+
+                  <h2 className="font-sans font-bold text-2xl sm:text-3xl text-gray-900 tracking-tight leading-tight">
+                    {language === 'vi' ? project.titleVi : project.titleEn}
+                  </h2>
+                  <div className="w-12 h-[3px] bg-brand-gold rounded" />
+
+                  <p className="font-sans text-gray-650 text-sm sm:text-base leading-relaxed">
+                    {language === 'vi' ? project.descVi : project.descEn}
+                  </p>
+
+                  <div className="pt-2 flex flex-wrap gap-4 text-xs font-mono font-bold text-gray-500">
+                    <div className="bg-gray-100 px-3 py-1.5 rounded flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-brand-red" />
+                      <span>{language === 'vi' ? "Tiêu chuẩn quốc tế" : "Global Standards"}</span>
+                    </div>
+                    <div className="bg-gray-100 px-3 py-1.5 rounded flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full bg-brand-gold" />
+                      <span>{language === 'vi' ? "Thẩm duyệt chính xác" : "Verified Quality"}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Project Updates Newsletter subscription box */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-gray-150">
+        <div className="bg-gray-50 border border-gray-200 p-8 sm:p-12 rounded-xl flex flex-col md:flex-row items-center justify-between gap-8 relative overflow-hidden">
           <div className="z-10 text-center md:text-left space-y-2">
-            <h2 className="font-sans font-bold text-xl sm:text-2xl text-industrial-blue-900">
-              {language === 'vi' ? "Đăng ký nhận thông tin quy hoạch dự án mới" : "Stay informed about our projects"}
-            </h2>
-            <p className="font-sans text-sm text-gray-500 max-w-md">
-              {language === 'vi' ? "Nhận newsletter hàng tháng về tiến độ quỹ đất của Hoàng Long JSC tại Hưng Yên." : "Join our monthly newsletter for investment insights and logistics land bank progress."}
+            <h3 className="font-sans font-black text-xl text-gray-900 flex items-center gap-2 justify-center md:justify-start">
+              <Sparkles className="h-5 w-5 text-brand-gold" />
+              {language === 'vi' ? "Nhận thông tin mở rộng quỹ đất mới" : "Receive Expansion Planning Updates"}
+            </h3>
+            <p className="font-sans text-xs sm:text-sm text-gray-500 max-w-md leading-relaxed">
+              {language === 'vi' ? "Đăng ký nhận thông tin quy hoạch dự án mới của Hoàng Long tại Hưng Yên ngay khi công bố." : "Join our corporate list. Get the earliest blueprint announcements in Pho Noi & Kim Dong directly."}
             </p>
           </div>
 
@@ -341,92 +321,92 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
               required
               value={newsEmail}
               onChange={(e) => setNewsEmail(e.target.value)}
-              className="border border-gray-300 bg-white px-5 py-3 text-sm focus:border-industrial-blue-600 outline-none w-full sm:w-72 rounded placeholder:text-gray-400" 
-              placeholder={language === 'vi' ? "Email công việc của bạn" : "Your work email"} 
+              className="border border-gray-300 bg-white px-5 py-3 text-xs focus:border-brand-red outline-none w-full sm:w-64 rounded placeholder:text-gray-400 font-sans" 
+              placeholder={language === 'vi' ? "Email công ty của bạn" : "Your corporate email"} 
               type="email" 
             />
             <button 
               type="submit" 
               disabled={newsSuccess}
-              className="bg-industrial-blue-900 hover:bg-black text-white text-sm py-3 px-6 font-bold rounded transition-colors whitespace-nowrap"
+              className="bg-brand-red hover:bg-brand-red-hover text-white text-xs py-3 px-6 font-bold rounded transition-colors whitespace-nowrap shadow-md shadow-brand-red/10"
             >
-              {newsSuccess ? (language === 'vi' ? "Đã Đăng Ký ✓" : "Subscribed ✓") : (language === 'vi' ? "Đăng Ký" : "Subscribe")}
+              {newsSuccess ? (language === 'vi' ? "Đã Đăng Ký ✓" : "Subscribed ✓") : (language === 'vi' ? "Đăng Ký Bản Tin" : "Subscribe Updates")}
             </button>
           </form>
-
-          {/* Subdued design background icon decoration */}
-          <div className="absolute right-0 top-0 opacity-[0.02] pointer-events-none select-none translate-x-12 translate-y-12">
-            <Briefcase className="h-[250px] w-[250px]" />
-          </div>
         </div>
       </section>
 
-      {/* Inquiry Form & Headquarters Details Area */}
-      <section id="contact-form-section" className="border-t border-gray-200 bg-white py-24 px-4 sm:px-6 lg:px-8">
+      {/* Interactive Contact & Location maps section (removed careers) */}
+      <section id="contact-form-section" className="border-t border-gray-200 bg-white py-20 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
             
-            {/* Left side: Headquarters info card & Satellite map */}
+            {/* Left side: Authentic Interactive Satellite Map Frame & operational schedule */}
             <div className="lg:col-span-5 space-y-8">
               
               <div className="bg-white border border-gray-200 p-8 rounded shadow-sm space-y-6">
                 
-                {/* Headquarters Header */}
+                {/* Headquarters detailed block */}
                 <div className="flex items-start gap-4">
-                  <div className="p-2.5 bg-gray-50 rounded border border-gray-100 text-industrial-blue-600 shrink-0">
+                  <div className="p-2.5 bg-gray-50 rounded border border-gray-100 text-brand-red shrink-0">
                     <MapPin className="h-6 w-6" />
                   </div>
-                  <div>
-                    <h3 className="font-sans font-bold text-xl text-industrial-blue-900">
-                      {language === 'vi' ? "Trụ sở chính" : "Headquarters"}
+                  <div className="space-y-1">
+                    <h3 className="font-sans font-bold text-xl text-gray-900">
+                      {language === 'vi' ? "Địa điểm & Trụ sở" : "Location & Headquarters"}
                     </h3>
-                    <p className="text-gray-500 text-sm mt-1">
-                      {language === 'vi' ? "KCN Phố Nối A, Hưng Yên, Việt Nam" : "Pho Noi A Industrial Park, Hung Yen, Vietnam"}
+                    <p className="text-gray-600 text-xs sm:text-sm leading-relaxed font-sans">
+                      {language === 'vi' ? (
+                        "Lô số CN04 - ô 19, cụm công nghiệp Phạm Ngũ Lão - Nghĩa Dân, xã Nghĩa Dân, huyện Kim Động, tỉnh Hưng Yên, Việt Nam."
+                      ) : (
+                        "Lot CN04 - Plot 19, Pham Ngu Lao - Nghia Dan Industrial Zone, Kim Dong District, Hung Yen Province, Vietnam."
+                      )}
                     </p>
                   </div>
                 </div>
 
-                {/* Map image snapshot */}
-                <div className="aspect-video w-full border border-gray-200/80 rounded overflow-hidden select-none relative group">
-                  <img 
-                    alt="Satellite view of Hung Yen industrial park" 
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                    referrerPolicy="no-referrer"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxs7_d7nTvCf5ZiDJ3bqNVH6Js3cXaDEOJnjhzJFgvLbhd-xHAPZLOaVd9Qn53Dp9CXK2WZpGii514kuTgk8LZGslGUNQTvvxq8ZGTxjM4PKW44Y-mlr-BSAAJE_A0ljoJrx0IibeOlMIMoom5WLf6V03flaEz7zrDNVnUs-OMM4TW5gAYUFfc3Xfhcta-t6-SCrig2XQEmii48zo4ojgkHvul9MoBvLPhIAvlgwgPokaHpxaoU40w96A0VewRStumrPT91c7aGiI" 
+                {/* REAL SATELLITE MAP: Fulfilling coordinates map requirement */}
+                <div className="w-full aspect-video border border-gray-200 rounded overflow-hidden shadow-sm relative">
+                  <iframe 
+                    title="Hoang Long Real Estate Interactive Map Coordinates"
+                    src="https://maps.google.com/maps?q=C%E1%BB%A5m%20c%C3%B4ng%20nghi%E1%BB%87p%20Ph%E1%BA%A1m%20Ng%C5%A9%20L%C3%A3o%20-%20Ngh%C4%A9a%20D%C3%A2n%2C%20Kim%20%C4%90%E1%BB%99ng%2C%20H%C9%B0ng%20Y%C3%AAn&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                    className="w-full h-full border-0"
+                    allowFullScreen={true}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
                   />
-                  <div className="absolute inset-0 bg-black/10 group-hover:bg-transparent transition-colors pointer-events-none" />
                 </div>
 
-                {/* Communication channels */}
-                <div className="space-y-4 pt-2">
-                  <div className="flex items-center gap-3 text-sm text-gray-700">
-                    <Mail className="h-4 w-4 text-industrial-blue-600 shrink-0" />
-                    <span>contact@hoanglongjsc.com.vn</span>
+                {/* Communication pipelines */}
+                <div className="space-y-3.5 pt-2 font-sans text-xs sm:text-sm text-gray-700">
+                  <div className="flex items-center gap-3">
+                    <Mail className="h-4 w-4 text-brand-red shrink-0" />
+                    <span className="font-mono">contact@hoanglongjsc.com.vn</span>
                   </div>
-                  <div className="flex items-center gap-3 text-sm text-gray-700">
-                    <Phone className="h-4 w-4 text-industrial-blue-600 shrink-0" />
-                    <span>+84 (0) 221 3900 888</span>
+                  <div className="flex items-center gap-3">
+                    <Phone className="h-4 w-4 text-brand-red shrink-0" />
+                    <span className="font-mono">+84 (0) 913 519 831</span>
                   </div>
                 </div>
 
               </div>
 
-              {/* Business hours detail item */}
-              <div className="bg-industrial-blue-900 rounded p-8 text-white space-y-4">
-                <h4 className="font-sans font-bold text-lg flex items-center gap-2">
-                  <Clock className="h-5 w-5 text-industrial-blue-600" />
-                  {language === 'vi' ? "Giờ làm việc" : "Operational Hours"}
+              {/* Working Hours / operational schedule widget */}
+              <div className="bg-industrial-blue-900 rounded-xl p-8 text-white space-y-5">
+                <h4 className="font-sans font-bold text-lg flex items-center gap-2 border-b border-white/10 pb-3">
+                  <Clock className="h-5 w-5 text-brand-gold" />
+                  {language === 'vi' ? "Lịch và giờ làm việc" : "Operational Hours"}
                 </h4>
-                <div className="space-y-3 font-mono text-xs sm:text-sm text-gray-200">
+                <div className="space-y-3.5 font-mono text-xs sm:text-sm text-gray-350">
                   <div className="flex justify-between items-center border-b border-white/5 pb-2">
                     <span>{language === 'vi' ? "Thứ Hai - Thứ Sáu" : "Monday - Friday"}</span>
-                    <span className="text-industrial-blue-600 font-bold">08:00 - 17:00</span>
+                    <span className="text-brand-red font-bold">08:00 - 17:00</span>
                   </div>
                   <div className="flex justify-between items-center border-b border-white/5 pb-2">
                     <span>{language === 'vi' ? "Thứ Bảy" : "Saturday"}</span>
-                    <span className="text-industrial-blue-600 font-bold">08:00 - 17:00</span>
+                    <span className="text-brand-red font-semibold">08:00 - 17:00</span>
                   </div>
-                  <div className="flex justify-between items-center text-gray-400">
+                  <div className="flex justify-between items-center text-gray-500">
                     <span>{language === 'vi' ? "Chủ Nhật" : "Sunday"}</span>
                     <span>{language === 'vi' ? "Nghỉ" : "Closed"}</span>
                   </div>
@@ -435,24 +415,24 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
 
             </div>
 
-            {/* Right side: Interactive Inquiry Form */}
+            {/* Right side: Interactive Consultation inquiry form */}
             <div className="lg:col-span-7">
-              <div className="bg-gray-50 border border-gray-200 p-8 sm:p-12 rounded-lg">
-                <h2 className="font-sans font-bold text-2xl text-industrial-blue-900 mb-2">
-                  {language === 'vi' ? "Mẫu yêu cầu tư vấn" : "Inquiry Form"}
+              <div className="bg-gray-50 border border-gray-200 p-8 sm:p-12 rounded-xl">
+                <h2 className="font-sans font-bold text-2xl text-gray-900 mb-2">
+                  {language === 'vi' ? "Gửi yêu cầu hợp tác" : "Corporate Partnership Inquiry"}
                 </h2>
-                <p className="text-gray-500 text-sm leading-relaxed mb-8">
+                <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mb-8">
                   {language === 'vi' ? (
-                    "Gửi thông tin cho các hoạt động đầu tư hạ tầng hoặc sản xuất cơ khí. Đội ngũ chuyên trách của Hoàng Long sẽ liên hệ phản hồi trong 24 giờ."
+                    "Quý đối tác vui lòng nhập thông tin liên hệ. Phòng xúc tiến đầu tư kinh doanh của Hoàng Long và kỹ sư hiện trường sẽ phản hồi trong 24 giờ."
                   ) : (
-                    "Submit your request for partnership, infrastructure projects, or industrial inquiries. Our executive team will respond within 24 hours."
+                    "Send your specifications. Our investment division officers and chief engineers will reply within 24 working hours."
                   )}
                 </p>
 
                 <form onSubmit={handleInquirySubmit} className="space-y-6">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-industrial-blue-900 block">
+                      <label className="text-xs font-semibold text-gray-800 uppercase tracking-wider block">
                         {language === 'vi' ? "Họ & Tên *" : "Full Name *"}
                       </label>
                       <input 
@@ -461,12 +441,12 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
                         name="fullName"
                         value={inquiryData.fullName}
                         onChange={handleInquiryChange}
-                        className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-industrial-blue-600 transition-colors"
+                        className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red transition-colors"
                         placeholder="e.g. Nguyen Van A"
                       />
                     </div>
                     <div className="space-y-2">
-                      <label className="text-sm font-semibold text-industrial-blue-900 block">
+                      <label className="text-xs font-semibold text-gray-800 uppercase tracking-wider block">
                         {language === 'vi' ? "Số Điện Thoại" : "Phone Number"}
                       </label>
                       <input 
@@ -474,14 +454,14 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
                         name="phoneNumber"
                         value={inquiryData.phoneNumber}
                         onChange={handleInquiryChange}
-                        className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-industrial-blue-600 transition-colors"
+                        className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red transition-colors"
                         placeholder="+84 000 005 888"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-industrial-blue-900 block">
+                    <label className="text-xs font-semibold text-gray-800 uppercase tracking-wider block">
                       {language === 'vi' ? "Email Doanh nghiệp *" : "Corporate Email *"}
                     </label>
                     <input 
@@ -490,14 +470,14 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
                       name="email"
                       value={inquiryData.email}
                       onChange={handleInquiryChange}
-                      className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-industrial-blue-600 transition-colors"
+                      className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red transition-colors"
                       placeholder="name@company.com"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <label className="text-sm font-semibold text-industrial-blue-900 block">
-                      {language === 'vi' ? "Nội dung yêu cầu / Câu hỏi *" : "Inquiry Content *"}
+                    <label className="text-xs font-semibold text-gray-800 uppercase tracking-wider block">
+                      {language === 'vi' ? "Chi tiết nội dung yêu cầu hợp tác *" : "Detailed Specs & Requests *"}
                     </label>
                     <textarea 
                       required
@@ -505,8 +485,8 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
                       name="content"
                       value={inquiryData.content}
                       onChange={handleInquiryChange}
-                      className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-industrial-blue-600 transition-colors resize-none"
-                      placeholder={language === 'vi' ? "Vui lòng ghi rõ nhu cầu nhà xưởng hoặc hỗ trợ logistic..." : "How can we assist your industrial or infrastructure goals?"}
+                      className="w-full bg-white border border-gray-300 rounded px-4 py-3 text-sm focus:outline-none focus:border-brand-red transition-colors resize-none"
+                      placeholder={language === 'vi' ? "Ghi rõ nhu cầu diện tích nhà xưởng hoặc thông số thiết bị gia công cơ khí..." : "Please mention specific square meters, electrical specs or mechanical OEM designs desired..."}
                     />
                   </div>
 
@@ -515,19 +495,19 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
                     disabled={inquiryStatus === 'loading'}
                     className={`w-full sm:w-auto font-sans font-bold text-sm text-white py-4 px-10 rounded transition-all flex items-center justify-center gap-2 ${
                       inquiryStatus === 'success' 
-                        ? 'bg-success-green hover:bg-success-green' 
-                        : 'bg-industrial-blue-900 hover:bg-industrial-blue-800'
+                        ? 'bg-emerald-600 hover:bg-emerald-700' 
+                        : 'bg-brand-red hover:bg-brand-red-hover shadow-md shadow-brand-red/10'
                     }`}
                   >
                     {inquiryStatus === 'loading' ? (
                       <>
                         <div className="h-4 w-4 border-2 border-white/60 border-t-white rounded-full animate-spin" />
-                        <span>{language === 'vi' ? "Đang xử lý..." : "Sending..."}</span>
+                        <span>{language === 'vi' ? "Đang gửi..." : "Sending..."}</span>
                       </>
                     ) : inquiryStatus === 'success' ? (
                       <>
                         <CheckCircle className="h-4 w-4" />
-                        <span>{language === 'vi' ? "Đã Gửi Thành Công ✓" : "Inquiry Sent ✓"}</span>
+                        <span>{language === 'vi' ? "Gửi Thành Công ✓" : "Inquiry Sent ✓"}</span>
                       </>
                     ) : (
                       <>
@@ -543,140 +523,6 @@ export default function ProjectsCareersContactView({ language }: ProjectsCareers
           </div>
         </div>
       </section>
-
-      {/* Recruitment Modal popup */}
-      <AnimatePresence>
-        {selectedJob && (
-          <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 flex items-center justify-center p-4 backdrop-blur-sm">
-            <motion.div 
-              initial={{ scale: 0.95, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.95, opacity: 0 }}
-              className="bg-white rounded-lg shadow-xl max-w-lg w-full overflow-hidden"
-            >
-              <div className="bg-industrial-blue-900 text-white p-6 justify-between flex items-center">
-                <div>
-                  <span className="font-mono text-[9px] font-bold text-industrial-blue-600 tracking-widest uppercase">
-                    HOANG LONG RECRUITMENT
-                  </span>
-                  <p className="font-sans font-bold text-lg">
-                    {language === 'vi' ? "Nộp đơn ứng tuyển: " : "Apply for Job: "}
-                    {language === 'vi' ? selectedJob.titleVi : selectedJob.titleEn}
-                  </p>
-                </div>
-                <button 
-                  onClick={() => setSelectedJob(null)}
-                  className="p-1 hover:bg-white/10 rounded transition-colors text-white/80 hover:text-white"
-                >
-                  <X className="h-6 w-6" />
-                </button>
-              </div>
-
-              {appSuccess ? (
-                <div className="p-8 text-center space-y-4">
-                  <div className="inline-flex p-4 bg-emerald-50 rounded-full text-success-green animate-bounce">
-                    <CheckCircle className="h-10 w-10" />
-                  </div>
-                  <h3 className="font-sans font-bold text-xl text-industrial-blue-900">
-                    {language === 'vi' ? "Gửi Hồ Sơ Thành Công!" : "Application Received!"}
-                  </h3>
-                  <p className="text-gray-500 text-sm">
-                    {language === 'vi' ? "Cảm ơn bạn đã quan tâm. Ban nhân sự Hoàng Long JSC sẽ xem xét hồ sơ và liên hệ sớm." : "Thank you for apply. We will analyze your qualifications and get back of you shortly."}
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleAppSubmit} className="p-6 space-y-4">
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-gray-700">{language === 'vi' ? "Họ tên * " : "Full name *"}</label>
-                    <input 
-                      required
-                      type="text"
-                      className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-industrial-blue-600 outline-none"
-                      value={appForm.fullName}
-                      onChange={(e) => setAppForm({...appForm, fullName: e.target.value})}
-                      placeholder="Nguyen Van A"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-1">
-                      <label className="text-xs font-semibold text-gray-700">{language === 'vi' ? "Email *" : "Email *"}</label>
-                      <input 
-                        required
-                        type="email"
-                        className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-industrial-blue-600 outline-none"
-                        value={appForm.email}
-                        onChange={(e) => setAppForm({...appForm, email: e.target.value})}
-                        placeholder="a@gmail.com"
-                      />
-                    </div>
-                    <div className="space-y-1">
-                      <label className="text-xs font-semibold text-gray-700">{language === 'vi' ? "Số điện thoại *" : "Phone number *"}</label>
-                      <input 
-                        required
-                        type="tel"
-                        className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-industrial-blue-600 outline-none"
-                        value={appForm.phoneNumber}
-                        onChange={(e) => setAppForm({...appForm, phoneNumber: e.target.value})}
-                        placeholder="+84..."
-                      />
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-gray-700 block">{language === 'vi' ? "Hồ sơ ứng tuyển (.pdf, .docx)" : "CV / Resume"}</label>
-                    <div className="border border-dashed border-gray-300 p-4 rounded text-center hover:bg-gray-50 transition-colors relative cursor-pointer">
-                      <input 
-                        type="file" 
-                        className="absolute inset-0 opacity-0 cursor-pointer"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0];
-                          if (file) {
-                            setFileName(file.name);
-                          }
-                        }}
-                      />
-                      <Upload className="h-6 w-6 text-gray-400 mx-auto mb-2" />
-                      <span className="text-xs text-gray-650 font-semibold block">
-                        {fileName ? fileName : (language === 'vi' ? "Kéo thả hoặc nhấp để chọn tệp tin" : "Drag & drop or Click to choose file")}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold text-gray-700">{language === 'vi' ? "Lời nhắn" : "Message / Cover letter"}</label>
-                    <textarea 
-                      rows={2}
-                      className="w-full border border-gray-300 rounded px-3 py-2 text-sm focus:border-industrial-blue-600 outline-none resize-none"
-                      value={appForm.message}
-                      onChange={(e) => setAppForm({...appForm, message: e.target.value})}
-                      placeholder={language === 'vi' ? "Giới thiệu ngắn gọn kinh nghiệm..." : "Briefly mention your outstanding skills..."}
-                    />
-                  </div>
-
-                  <div className="pt-4 flex justify-end gap-3 border-t border-gray-100">
-                    <button 
-                      type="button"
-                      onClick={() => setSelectedJob(null)}
-                      className="px-4 py-2 border border-gray-300 hover:bg-gray-50 text-gray-700 rounded text-xs font-semibold whitespace-nowrap"
-                    >
-                      {language === 'vi' ? "Huỷ bỏ" : "Cancel"}
-                    </button>
-                    <button 
-                      type="submit"
-                      disabled={appLoading}
-                      className="px-6 py-2 bg-industrial-blue-900 hover:bg-industrial-blue-800 text-white rounded text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap"
-                    >
-                      {appLoading && <div className="h-3.5 w-3.5 border-2 border-white/60 border-t-white rounded-full animate-spin" />}
-                      {language === 'vi' ? "Gửi Đơn Ứng Tuyển" : "Submit Application"}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
 
     </div>
   );

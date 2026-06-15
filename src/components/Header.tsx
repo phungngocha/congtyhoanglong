@@ -1,6 +1,7 @@
 import React from 'react';
-import { Factory, Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe } from 'lucide-react';
 import { PageId, Language } from '../types';
+import Logo from './Logo';
 
 interface HeaderProps {
   currentPage: PageId;
@@ -14,8 +15,8 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
 
   const navItems = [
     { id: 'home' as PageId, labelVi: 'TRANG CHỦ', labelEn: 'HOME' },
-    { id: 'services' as PageId, labelVi: 'HỆ SINH THÁI SẢN XUẤT', labelEn: 'ECOSYSTEM' },
-    { id: 'projects_careers' as PageId, labelVi: 'DỰ ÁN & TUYỂN DỤNG', labelEn: 'PROJECTS & CAREERS' },
+    { id: 'projects' as PageId, labelVi: 'KHÁM PHÁ DỰ ÁN', labelEn: 'PROJECTS' },
+    { id: 'pricing' as PageId, labelVi: 'BẢO GIÁ CÔNG KHAI', labelEn: 'PRICING' },
   ];
 
   return (
@@ -24,14 +25,9 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
         {/* Logo */}
         <div 
           onClick={() => { setCurrentPage('home'); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-          className="flex items-center gap-3 cursor-pointer select-none group"
+          className="cursor-pointer select-none group"
         >
-          <div className="p-2 bg-industrial-blue-900 rounded text-white group-hover:bg-industrial-blue-600 transition-colors">
-            <Factory className="h-6 w-6" />
-          </div>
-          <span className="font-sans font-bold text-2xl tracking-tight text-industrial-blue-900">
-            HOANG LONG
-          </span>
+          <Logo size="md" />
         </div>
 
         {/* Desktop Navigation */}
@@ -47,13 +43,13 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
                 }}
                 className={`font-sans text-sm font-medium tracking-wide transition-colors py-2 relative ${
                   isActive 
-                    ? 'text-industrial-blue-600' 
-                    : 'text-gray-600 hover:text-industrial-blue-600'
+                    ? 'text-brand-red' 
+                    : 'text-gray-600 hover:text-brand-red'
                 }`}
               >
                 {language === 'vi' ? item.labelVi : item.labelEn}
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-industrial-blue-600 rounded" />
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-brand-red rounded" />
                 )}
               </button>
             );
@@ -68,8 +64,8 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
               onClick={() => setLanguage('vi')}
               className={`px-3 py-1 font-bold rounded transition-colors ${
                 language === 'vi' 
-                  ? 'bg-industrial-blue-900 text-white shadow-sm' 
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-brand-red text-white shadow-sm' 
+                  : 'text-gray-500 hover:text-brand-red'
               }`}
             >
               TIẾNG VIỆT
@@ -78,8 +74,8 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
               onClick={() => setLanguage('en')}
               className={`px-3 py-1 font-bold rounded transition-colors ${
                 language === 'en' 
-                  ? 'bg-industrial-blue-900 text-white shadow-sm' 
-                  : 'text-gray-500 hover:text-gray-700'
+                  ? 'bg-brand-red text-white shadow-sm' 
+                  : 'text-gray-500 hover:text-brand-red'
               }`}
             >
               ENGLISH
@@ -94,13 +90,13 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
             onClick={() => setLanguage(language === 'vi' ? 'en' : 'vi')}
             className="p-2 border border-gray-200 rounded text-gray-700 bg-gray-50 flex items-center gap-1 text-xs font-bold"
           >
-            <Globe className="h-4 w-4 text-industrial-blue-600" />
+            <Globe className="h-4 w-4 text-brand-red" />
             <span className="uppercase">{language}</span>
           </button>
 
           <button 
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-industrial-blue-900 hover:bg-gray-100 rounded"
+            className="p-2 text-gray-900 hover:bg-gray-100 rounded"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
@@ -120,7 +116,7 @@ export default function Header({ currentPage, setCurrentPage, language, setLangu
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
                 className={`text-left font-semibold text-base py-2 border-b border-gray-100 last:border-0 ${
-                  currentPage === item.id ? 'text-industrial-blue-600' : 'text-gray-700 hover:text-industrial-blue-600'
+                  currentPage === item.id ? 'text-brand-red' : 'text-gray-700 hover:text-brand-red'
                 }`}
               >
                 {language === 'vi' ? item.labelVi : item.labelEn}
